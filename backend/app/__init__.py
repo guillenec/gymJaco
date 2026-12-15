@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from flask import Flask
 from app.models import db
 from app.config import config
+from app.routes.user_routes import user_bp
 
 load_dotenv(override=True)
 import os
@@ -16,10 +17,7 @@ def create_app():
     def health():
         return {"message": "API FINAL activada"}, 200 
 
-    @app.route("/saludo")
-    def saludo():
-        return {"message": "Hola, bienvenido a la API FINAL de Gym Jaco"}, 200
-
     db.init_app(app)
+    app.register_blueprint(user_bp)
 
     return app
