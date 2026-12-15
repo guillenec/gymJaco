@@ -9,6 +9,7 @@ import os
 
 def create_app():
     app = Flask(__name__)
+    app.register_blueprint(user_bp)
     env = os.getenv('FLASK_ENV', 'production')
     app.config.from_object(config[env])
 
