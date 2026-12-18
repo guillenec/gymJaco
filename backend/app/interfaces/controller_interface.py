@@ -1,24 +1,24 @@
 from abc import ABC, abstractmethod
+from flask import Response
 
-class ControllerInterface(ABC):
+class ControllerInterface (ABC):
+    
+    @staticmethod
     @abstractmethod
-    def get_all(self):
-        pass
-
+    def get_all() ->tuple[Response, int]:pass
+    
+    @staticmethod
     @abstractmethod
-    def create(self, data):
-        pass
-
+    def show(id:int)->tuple[Response, int]:pass
+    
+    @staticmethod
     @abstractmethod
-    def show(self, user_id):
-        pass
-
+    def create(request)->tuple[Response, int]:pass
+    
+    @staticmethod
     @abstractmethod
-    def update(self, user_id, data):
-        pass
-
+    def update(request:dict, id:int)->tuple[Response, int]:pass
+    
+    @staticmethod
     @abstractmethod
-    def destroy(self, user_id):
-        pass
-
-
+    def destroy(id:int)->tuple[Response, int]:pass

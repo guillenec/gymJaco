@@ -5,14 +5,17 @@ from flask import jsonify
 from sqlalchemy.exc import IntegrityError
 
 class UserController(Controller):
-    def get_all(self):
+
+    @staticmethod
+    def get_all():
         user_list = db.session.execute(db.select(User)).scalars().all()
         if user_list:
             return jsonify([user.to_dict() for user in user_list]), 200
         else:
             return jsonify({'message': 'No se encontraron Usuarios'}), 404  
 
-    def create(self, data):
+    @staticmethod
+    def create(data):
         try:
             new_user = User(
                 username=data['username'],
@@ -26,14 +29,16 @@ class UserController(Controller):
             db.session.rollback()
             return jsonify({'error': 'User with this email already exists'}), 400
 
-    def show(self, user_id):
+    @staticmethod
+    def show(user_id):
         user = db.session.get(User, user_id)
         if user:
             return jsonify(user.to_dict()), 200
         else:
             return jsonify({'message': 'No se encontro el Usuario con ese id'}), 404
 
-    def update(self, user_id, data):
+    @staticmethod
+    def update(data, user_id):
         user = db.session.get(User, user_id)
         if user:
             user.username = data.get('username', user.username)
@@ -44,7 +49,8 @@ class UserController(Controller):
         else:
             return jsonify({'message': 'No se encontro el Usuario con ese id'}), 404
 
-    def destroy(self, user_id):
+    @staticmethod
+    def destroy(user_id):
         user = db.session.get(User, user_id)
         if user:
             db.session.delete(user)

@@ -23,7 +23,7 @@ def show_user(user_id):
 def update_user(user_id):
     user_controller = UserController()
     data = request.get_json()
-    return user_controller.update(user_id, data)
+    return user_controller.update(data, user_id)
 
 @user_bp.route('/<int:user_id>', methods=['DELETE'])
 def destroy_user(user_id):
