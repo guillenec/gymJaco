@@ -1,4 +1,5 @@
 from app.models.user import User
+from app.models.rol import Rol
 from app.models import db
 from app.controllers import Controller
 from flask import jsonify
@@ -17,10 +18,14 @@ class UserController(Controller):
     @staticmethod
     def create(data):
         try:
+            rol_id = db.session.scalar(db.select(Rol.id).where(Rol.nombre == 'usuario'))
+            if rol_id is None:
+                return jsonify({'error': 'No está configurado el rol usuario'}), 500
             new_user = User(
                 username=data['username'],
                 email=data['email'],
-                password_hash=data['password_hash']
+                password_hash=data['password_hash'],
+                rol_id=rol_id
             )
             db.session.add(new_user)
             db.session.commit()
@@ -58,4 +63,3 @@ class UserController(Controller):
             return jsonify({'message': 'Usuario eliminado exitosamente'}), 200
         else:
             return jsonify({'message': 'No se encontro el Usuario con ese id'}), 404
-    
